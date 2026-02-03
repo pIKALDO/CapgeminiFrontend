@@ -1,0 +1,75 @@
+<div class="container">
+  <h1>{{ prestamo?.id ? 'Editar préstamo' : 'Crear préstamo' }}</h1>
+
+  <div
+    *ngIf="errorMessage"
+    class="error-message"
+    style="
+      background-color: #f44336;
+      color: white;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      font-weight: bold;
+    "
+  >
+    <mat-icon style="vertical-align: bottom; margin-right: 5px; font-size: 20px">error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <form *ngIf="prestamo">
+    <mat-form-field appearance="fill">
+      <mat-label>Identificador</mat-label>
+      <input type="text" matInput placeholder="Identificador" [(ngModel)]="prestamo.id" name="id" disabled />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre del juego</mat-label>
+      <mat-select disableRipple [(ngModel)]="prestamo.game" [compareWith]="compareObjects" name="game" required>
+        <mat-option *ngFor="let game of games" [value]="game">
+          {{ game.title }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre del Cliente</mat-label>
+      <mat-select disableRipple [(ngModel)]="prestamo.client" [compareWith]="compareObjects" name="client" required>
+        <mat-option *ngFor="let client of clients" [value]="client">
+          {{ client.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha de inicio</mat-label>
+      <input
+        matInput
+        [matDatepicker]="pickerInicio"
+        [(ngModel)]="prestamo.fechaprestamo"
+        name="fechaprestamo"
+        required
+      />
+      <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+      <mat-datepicker #pickerInicio></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha de fin</mat-label>
+      <input
+        matInput
+        [matDatepicker]="pickerFin"
+        [(ngModel)]="prestamo.fechadevolucion"
+        name="fechadevolucion"
+        required
+      />
+      <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+      <mat-datepicker #pickerFin></mat-datepicker>
+    </mat-form-field>
+  </form>
+
+  <div class="buttons">
+    <button mat-stroked-button (click)="onClose()">Cerrar</button>
+    <button mat-flat-button color="primary" (click)="onSave()">Guardar</button>
+  </div>
+</div>
